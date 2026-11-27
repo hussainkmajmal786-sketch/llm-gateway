@@ -1,0 +1,32 @@
+# Cloudflare Worker config. Deploy with `npx wrangler deploy` (needs a Cloudflare account).
+name = "llm-gateway"
+main = "src/entry/worker.ts"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Workers AI binding: adds the `workers-ai` provider, no API key needed.
+[ai]
+binding = "AI"
+
+# Optional shared response cache. Create one with
+#   npx wrangler kv namespace create CACHE
+# and paste its id here, then uncomment.
+# [[kv_namespaces]]
+# binding = "CACHE"
+# id = "<your-kv-namespace-id>"
+
+[vars]
+LOG_LEVEL = "info"
+RATE_LIMIT_RPM = "60"
+CACHE_TTL_SECONDS = "300"
+ATTEMPT_TIMEOUT_MS = "30000"
+TOTAL_TIMEOUT_MS = "90000"
+# ROUTES_JSON = '{"default":["anthropic/claude-sonnet-5-5","workers-ai/@cf/meta/llama-3.1-8b-instruct"]}'
+
+# Secrets are never stored here. Set them with:
+#   npx wrangler secret put GATEWAY_API_KEYS
+#   npx wrangler secret put ANTHROPIC_API_KEY
+#   npx wrangler secret put ADMIN_API_KEY
+
+[observability]
+enabled = true

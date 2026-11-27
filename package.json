@@ -1,0 +1,62 @@
+{
+  "name": "@30-tools/llm-gateway",
+  "version": "0.1.0",
+  "description": "OpenAI-compatible LLM gateway with fallback, retries, circuit breaking, caching, rate limits and cost tracking. Runs on Cloudflare Workers, Node and Docker.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "llm-gateway": "./dist/entry/node.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "build:worker": "esbuild src/entry/worker.ts --bundle --minify --format=esm --platform=browser --conditions=workerd,worker,browser --target=es2022 --outfile=dist-worker/worker.js",
+    "start": "node --env-file-if-exists=.env dist/entry/node.js",
+    "dev": "npm run build && npm start",
+    "demo": "npm run build && node dist/demo/outage.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build && npm run build:worker"
+  },
+  "keywords": [
+    "llm",
+    "gateway",
+    "openai-compatible",
+    "claude",
+    "workers-ai",
+    "ollama",
+    "fallback",
+    "cloudflare-workers"
+  ],
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.14.0",
+    "@hono/node-server": "2.1.11",
+    "hono": "4.13.23",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@types/node": "22.20.7",
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
