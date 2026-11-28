@@ -38,6 +38,10 @@ request 3: HTTP 200, served by backup after 1 attempt(s): Answer from the backup
 Requests 2 and 3 skipped the primary: its circuit opened after 3 failed calls.
 ```
 
+![Terminal running npm run demo and npm test: the primary provider is down, all three requests are served by the backup, the primary's circuit opens, and 116 tests pass](docs/demo.png)
+
+*The outage demo and the test suite: the backup answers every request, and the primary is skipped once its circuit opens.*
+
 Run the server with real providers:
 
 ```bash
