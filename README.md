@@ -205,4 +205,7 @@ npx wrangler dev    # run the Worker locally (put vars in .dev.vars)
 - **Rate limits, circuit breakers and the in-memory cache are per process** (per isolate on Workers). Use the KV cache, and Durable Objects or the Workers rate-limiting binding, for global limits.
 - **Usage totals reset on restart.** Plug a `UsageSink` in to keep them (the Day 5 cost meter does this).
 - **Costs are estimates** from the price table; update `PRICING_JSON` when prices change. Streams that report no usage are estimated at about 4 characters per token.
-- Choose a license before publishing; `package.json` says `UNLICENSED` for now.
+
+## License
+
+[MIT](LICENSE)

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "OpenAI-compatible LLM gateway with fallback, retries, circuit breaking, caching, rate limits and cost tracking. Runs on Cloudflare Workers, Node and Docker.",
   "type": "module",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "engines": {
     "node": ">=22"
   },
